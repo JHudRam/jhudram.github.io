@@ -146,11 +146,13 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
   (`main` / root), HTTPS enforcement, branch ruleset, Actions permissions,
   secret scanning / push protection, disabled wiki and projects.
 
-### Outstanding manual tasks (recommended, owner only)
-- [ ] Turn on **two-factor authentication** for the GitHub account if it isn't already on:
+### Account security tasks (owner only)
+Completed by the owner on 2026-11-30. These are account-level settings, so they
+aren't visible in this repository.
+- [x] **Two-factor authentication** turned on for the GitHub account:
       GitHub → Settings → Password and authentication.
-- [ ] Turn on **"Keep my email addresses private"** and **"Block command line pushes
-      that expose my email"**: GitHub → Settings → Emails.
+- [x] **"Keep my email addresses private"** and **"Block command line pushes
+      that expose my email"** turned on: GitHub → Settings → Emails.
 
 ## 9. Recurring costs
 
