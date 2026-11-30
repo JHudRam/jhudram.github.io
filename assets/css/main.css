@@ -140,6 +140,16 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 
 .site-name:hover { color: var(--ink); }
 
+/* Subtitle under the site name: quiet italic, like a book's half-title. */
+.site-tagline {
+  margin: 0.1em 0 0;
+  color: var(--ink-muted);
+  font-size: 0.95em;
+  font-style: italic;
+}
+
+.site-tagline + .site-nav ul { margin-top: 0.9em; }
+
 .site-nav ul {
   display: flex;
   justify-content: center;

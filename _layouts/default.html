@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f2ead8">
+  <meta name="description" content="{{ site.description | escape }}">
   <meta name="author" content="{{ page.author | default: site.author | escape }}">
   <title>{% if page.title %}{{ page.title | smartify }} | {% endif %}{{ site.title | escape }}</title>
   <link rel="preload" href="{{ '/assets/fonts/eb-garamond-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -15,6 +16,7 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header wrap">
     <a class="site-name caps" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <p class="site-tagline">{{ site.description | escape }}</p>
     <nav class="site-nav caps" aria-label="Site">
       <ul>
         <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Essays</a></li>

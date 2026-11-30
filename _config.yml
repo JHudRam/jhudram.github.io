@@ -4,6 +4,9 @@
 # Site name, shown at the top of every page and in browser tabs.
 title: Jake Ramos
 
+# Short subtitle, shown under the site name on every page.
+description: Technology & Philosophy
+
 # Default author of every essay. An essay only needs an `author` field if it
 # was written by someone else; the essay page then shows a "By ..." line.
 author: Jake Ramos
