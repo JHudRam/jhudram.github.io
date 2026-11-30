@@ -8,7 +8,9 @@ The source for a personal website where essays are published and archived.
 **Status:**
 - Phase 1 (technical foundation) is complete.
 - Phase 2 (architecture and content management) is complete.
-- Phase 3 (visual design and reading experience) is complete. No essays are published yet.
+- Phase 3 (visual design and reading experience) is complete.
+- Phase 4 (conversational publishing) is complete: see `PUBLISHING.md` and section 13.
+- No essays are published yet.
 
 ---
 
@@ -22,14 +24,16 @@ The source for a personal website where essays are published and archived.
 | Styling | One plain CSS file, no frameworks | Every design setting sits at the top of the file. Nothing to compile. |
 | Typeface | EB Garamond, stored in the repository | Classic book type. Free (SIL Open Font License). No outside font service. |
 | Version control | Git, hosted on GitHub | The full history of every change and an easy way to undo changes. Portable to any host. |
-| Hosting | GitHub Pages, deployed from the `main` branch | Free, HTTPS included, supports custom domains, and needs no servers or databases. |
+| Hosting | GitHub Pages | Free, HTTPS included, supports custom domains, and needs no servers or databases. |
+| Deployment | One GitHub Actions workflow: validate → build → deploy | A malformed essay is stopped before it can go live. It uses only GitHub's own official steps. |
+| Publishing | Claude (or any AI agent) adds one file, following `PUBLISHING.md` | Publishing by conversation, with no CMS, dashboard or extra service. |
 | Drafts | A private OneDrive folder, outside the repository | Unpublished writing never enters the public repository. |
-| Third-party dependencies | None added | Jekyll and its Markdown converter are provided and updated by GitHub. |
+| Third-party dependencies | None added | Jekyll and its Markdown converter are provided and updated by GitHub. The validator uses only Python's standard library. |
 
 There's no database, backend server, login system, API or JavaScript.
 
-**Why Jekyll:** it's the only site generator GitHub Pages runs natively, so publishing
-needs no build pipeline of our own. If the site ever moves elsewhere, the Markdown
+**Why Jekyll:** it's the site generator GitHub Pages supports natively, built with
+GitHub's own official build step. If the site ever moves elsewhere, the Markdown
 essays move with it unchanged. Most other site generators can read this format.
 
 ## 2. Repository structure
@@ -50,11 +54,18 @@ essays move with it unchanged. Most other site generators can read this format.
 ├── index.html               Homepage: the automatic list of all essays
 ├── about.md                 The About page (edit the text here)
 ├── 404.html                 "Page not found" page
-├── _config.yml              Site settings (title, URL format, Markdown options)
+├── _config.yml              Site settings (title, author, URL format, Markdown options)
+├── .github/
+│   ├── workflows/pages.yml  Deployment: validate → build → deploy
+│   └── scripts/validate_essays.py   The essay checks (Python standard library only)
+├── PUBLISHING.md            Canonical essay-publishing specification for AI agents
+├── AGENTS.md / CLAUDE.md    Short pointers that AI tools read automatically
 ├── .gitignore               Files Git must never commit
 ├── .gitattributes           Keeps line endings consistent across operating systems
-└── README.md                This document (not published on the website)
+└── README.md                This document
 ```
+
+README, PUBLISHING, AGENTS and CLAUDE files are excluded from the website.
 
 Folders starting with `_` are Jekyll's working folders and are never published
 directly. `.gitkeep` files are empty placeholders that keep empty folders in Git.
@@ -62,7 +73,7 @@ directly. `.gitkeep` files are empty placeholders that keep empty folders in Git
 ## 3. How the website works
 
 ### Homepage (`/`)
-Lists every essay in `_posts/`, newest first, as *date: title*. Each title links
+Lists every essay in `_posts/`, newest first, as title and date. Each title links
 to the essay. The list is generated automatically on every publish, so it's
 never edited by hand.
 
@@ -163,7 +174,24 @@ Drafts live in **`C:\Users\Jake Ramos\OneDrive\Documents\Essay Drafts`**. That f
 private, synced by OneDrive to your other computers, and is not part of the
 website. It contains `_TEMPLATE.md` to copy for each new essay.
 
-### Essay file format
+### Publishing through Claude (the normal way)
+Give Claude, with GitHub access to this repository, a message like this:
+
+```
+Publish this essay to my website, following PUBLISHING.md in JHudRam/jhudram.github.io.
+
+Title: The Archive and the Feed
+Date: January 15, 2027
+Essay:
+<paste the finished essay here>
+```
+
+Claude creates the essay file, commits it, and reports back the live address.
+**`PUBLISHING.md` is the complete specification**, covering the file format, dates,
+permanent URLs, how the text is preserved, commit rules, verification and
+prohibited actions. Any AI agent with GitHub access can follow it.
+
+### Essay file format (summary; full rules in PUBLISHING.md)
 ```markdown
 ---
 title: "The Essay Title"
@@ -172,15 +200,15 @@ title: "The Essay Title"
 The essay text, in Markdown.
 ```
 
-- **File name:** `YYYY-MM-DD-slug.md`
-  - The date is the publication date shown on the site. Essays are ordered by this date.
-  - The slug is lowercase letters, numbers and hyphens, and becomes the address.
-- **`title`** (required): the displayed title. Keep the quotation marks.
-- Nothing else is needed. The page template is applied automatically.
+- **File name:** `_posts/YYYY-MM-DD-slug.md`. The date is the publication date;
+  the slug becomes the permanent address `/essays/<slug>/`.
+- **`title`** (required), in double quotes. `author` is optional, only for guest essays.
+- Nothing else is needed. The template is applied automatically.
 
-### Publishing an essay
+### Publishing by hand (alternative)
 1. Copy the finished draft into `_posts/` and name it `YYYY-MM-DD-slug.md`.
-2. Publish it:
+2. Check it (optional): `python .github/scripts/validate_essays.py`
+3. Publish it:
    ```powershell
    cd "C:\Users\Jake Ramos\Projects\jhudram.github.io"
    git pull
@@ -188,9 +216,10 @@ The essay text, in Markdown.
    git commit -m "Publish: On Memory"
    git push
    ```
-3. Within about a minute, the essay is live at its address and listed on the homepage.
+4. Within 1–2 minutes, the essay is live at its address and listed on the homepage.
 
-Updating an essay works the same way: edit the file in `_posts/`, then commit and push.
+Updating an essay works the same way: edit the file in `_posts/` (never rename it),
+then commit with a message starting `Revise:` and push.
 
 **There's no private preview.** We chose not to install Jekyll locally, to keep
 this PC free of extra software, so publishing is the preview. Read the live page
@@ -206,6 +235,7 @@ after each push, and fix it with another push if needed.
 | `> quoted text` | A block quotation |
 | `A claim.[^1]` and later `[^1]: The note.` | A numbered footnote, collected at the end |
 | `![description](/assets/images/2027/photo.jpg)` | An image (store the file in `assets/images/`) |
+| An image line, then `*Caption*` on the very next line | An image with a centred caption beneath it |
 | `- item` / `1. item` | Bulleted / numbered lists |
 | `---` on its own line | A horizontal divider |
 | Straight quotes `"` and `'`, `--`, `---` inside a sentence | Curly quotes, en dash (–), em dash (—) |
@@ -238,15 +268,19 @@ in the history. Run `git status` before every commit.
 ## 6. How hosting and deployment work
 
 1. The `main` branch on GitHub is the **production source of truth**.
-2. On every push, GitHub Pages runs its built-in job (`pages-build-deployment`,
-   visible under the repository's **Actions** tab). It builds the site with
-   Jekyll and publishes it, usually in under a minute.
-3. If a build fails (for example, broken front matter at the top of an essay), the
-   **previous version stays live**, and the failure shows with a red ✗ in the Actions tab.
-   GitHub also emails the account owner.
-4. The site is served over HTTPS through GitHub's global content delivery network (CDN).
+2. Every push to `main` runs the workflow **"Validate and deploy site"**
+   (`.github/workflows/pages.yml`, visible under the repository's **Actions** tab):
+   1. **Validate:** `.github/scripts/validate_essays.py` checks every essay
+      (the full list of checks is in PUBLISHING.md, section 9).
+   2. **Build:** GitHub's official Jekyll build step creates the site.
+   3. **Deploy:** GitHub's official deploy step publishes it, usually 1–2 minutes after the push.
+3. If validation or the build fails, **nothing is deployed** and the previous
+   version stays live. The failure shows with a red ✗ in the Actions tab, with
+   the exact problems listed, and GitHub emails the account owner.
+4. **Manual re-deploy:** Actions tab → "Validate and deploy site" → **Run workflow**.
+5. The site is served over HTTPS through GitHub's global content delivery network (CDN).
 
-No workflow files, deploy keys or tokens are stored in this repository.
+No deploy keys, tokens or secrets are stored in this repository.
 
 ## 7. Rolling back
 
@@ -288,10 +322,15 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
 ## 9. Security
 
 ### Configured
-- **Least-privilege deployment:** GitHub's built-in Pages job does the deploying.
-  There are no custom workflows, stored secrets or deploy keys.
+- **Least-privilege deployment:** the workflow is read-only by default. Only the
+  final deploy job gets the two permissions it needs (`pages: write`,
+  `id-token: write`), and only through GitHub's protected `github-pages` environment.
+  There are no stored secrets or deploy keys.
 - **GitHub Actions locked down:** only GitHub-owned actions may run, the default
   workflow token is read-only, and workflows cannot create or approve pull requests.
+- **Publishing guardrails:** essay commits (`Publish:` / `Revise:`) that touch
+  anything other than essays and images are rejected before deployment.
+  Raw scripts, embedded frames and externally hosted images in essays are rejected too.
 - **Branch protection on `main`** (repository ruleset): blocks force-pushes
   (history rewrites) and blocks deleting the branch.
 - **Secret scanning and push protection:** GitHub scans commits for
@@ -329,8 +368,9 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
   Review or revoke it at any time: GitHub → Settings → Applications →
   **Authorized OAuth Apps → GitHub CLI**.
 - **Settings made on github.com** (not stored in the code): Pages source
-  (`main` / root), HTTPS enforcement, branch ruleset, Actions permissions,
+  (**GitHub Actions**), HTTPS enforcement, branch ruleset, Actions permissions,
   secret scanning / push protection, disabled wiki and projects.
+- **Publishing integration:** see section 13.
 
 ### Account security tasks (owner only)
 Completed by the owner on 2026-11-30. These are account-level settings, so they
@@ -351,14 +391,31 @@ aren't visible in this repository.
 - **Older browsers:** a few refinements (balanced title line breaks, hanging
   punctuation) only work in newer browsers. Older browsers simply skip them.
 - **No local preview:** publishing is the preview (see section 5).
-- **Same-day essays:** two essays with the same date are ordered by file name.
-  To control their order, add a time to the front matter,
-  for example `date: 2027-01-15 18:00:00`.
+- **Same-day essays:** two essays with the same date are ordered by slug.
+- **Validation runs on GitHub, not before the commit.** A rejected essay is
+  committed to the repository but never deployed. Fix it with a `Revise:` commit.
 - **Not included (deliberately, can be added later):** RSS feed, tags, year
   archives, search, a site icon (favicon), and social-sharing previews.
 
 ## 12. Recurring costs
 
-**$0.** GitHub (free plan), GitHub Pages and the OneDrive drafts folder (already
-part of your Microsoft account) cost nothing extra. The only future cost would be an
-optional custom domain (about $10–$20/year), which won't be bought without explicit approval.
+**$0.** GitHub (free plan), GitHub Pages, GitHub Actions (free for public
+repositories) and the OneDrive drafts folder (already part of your Microsoft
+account) cost nothing extra. Publishing through Claude uses your existing Claude
+subscription. The only future cost would be an optional custom domain (about
+$10–$20/year), which won't be bought without explicit approval.
+
+## 13. Publishing integration (connecting Claude to GitHub)
+
+The repository side is complete: any AI agent that can **create a file and
+commit to `main`** in this repository can publish by following `PUBLISHING.md`.
+The connection itself lives in your Claude account, not in this repository.
+
+| Option | Status | Notes |
+|---|---|---|
+| **Claude Code in VS Code on this PC** | Works today (verified) | Uses the GitHub CLI login already on this PC. Open the project folder and paste the essay. |
+| **Claude Code on the web** (claude.ai/code) | Recommended for any computer | Install the Claude GitHub app and grant it **only** this repository. Claude Code reads `CLAUDE.md` automatically. |
+| **A Claude Project named "Essays"** (claude.ai chat) | Needs a write-capable GitHub connector | Claude's built-in GitHub integration for Projects reads files but cannot commit. Writing requires a connector with write tools, for example GitHub's official MCP server added as a custom connector. Not yet set up or verified. |
+
+Whichever option is used, grant access to **this repository only**, and keep the
+publishing instructions in the Project or session pointing to `PUBLISHING.md`.

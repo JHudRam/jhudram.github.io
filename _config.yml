@@ -4,6 +4,10 @@
 # Site name, shown at the top of every page and in browser tabs.
 title: Jake Ramos
 
+# Default author of every essay. An essay only needs an `author` field if it
+# was written by someone else; the essay page then shows a "By ..." line.
+author: Jake Ramos
+
 # Permanent essay addresses: /essays/<slug>/
 # The slug comes from the essay's FILE NAME (2026-11-30-my-slug.md -> my-slug),
 # never from its title. Changing a title therefore never changes the address.
@@ -34,3 +38,6 @@ defaults:
 # Repository files that should not be published as part of the website.
 exclude:
   - README.md
+  - PUBLISHING.md
+  - AGENTS.md
+  - CLAUDE.md

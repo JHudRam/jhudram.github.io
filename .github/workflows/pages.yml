@@ -1,0 +1,68 @@
+# Validate essays, build the site with Jekyll, and deploy it to GitHub Pages.
+#
+# Runs on every push to main. If validation or the build fails, nothing is
+# deployed and the previously published site stays live.
+# Uses only official GitHub-owned actions (the repository allows no others).
+
+name: Validate and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # allows a manual re-deploy from the Actions tab
+
+# Default: read-only. The deploy job alone gets the two permissions it needs.
+permissions:
+  contents: read
+
+# Never run two deployments at once; never cancel one that is in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0        # full history, so essay commits can be checked
+          persist-credentials: false
+
+      - name: Validate essays
+        env:
+          OLD_SHA: ${{ github.event.before }}
+          NEW_SHA: ${{ github.sha }}
+        run: |
+          if [ -n "$OLD_SHA" ]; then
+            python3 .github/scripts/validate_essays.py --commits "$OLD_SHA" "$NEW_SHA"
+          else
+            python3 .github/scripts/validate_essays.py
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build site with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write      # publish to GitHub Pages
+      id-token: write   # prove the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

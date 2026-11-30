@@ -4,6 +4,9 @@ layout: default
 <article class="entry">
   <header class="entry-header">
     <h1 class="entry-title">{{ page.title | escape }}</h1>
+    {%- if page.author and page.author != site.author %}
+    <p class="entry-author">By {{ page.author | escape }}</p>
+    {%- endif %}
     <p class="entry-date caps"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
   </header>
   <div class="prose">
