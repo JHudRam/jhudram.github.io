@@ -78,7 +78,7 @@ Rules (enforced automatically, see section 9):
 
 | Field | Required | Meaning |
 |---|---|---|
-| `title` | **Yes** | The display title, exactly as given by the owner. At most 200 characters, on one line. |
+| `title` | **Yes** | The display title, exactly as given by the owner. At most 200 characters, on one line, with no `<` or `>`. Straight quotes and apostrophes are displayed as curly ones automatically. |
 | `author` | No | Only when the essay is by someone other than Jake Ramos. It shows a "By …" line. Omit it otherwise; the site author defaults to Jake Ramos. |
 
 **No other fields are allowed.** In particular, never add `layout`, `permalink`,

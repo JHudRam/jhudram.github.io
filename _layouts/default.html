@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f2ead8">
   <meta name="author" content="{{ page.author | default: site.author | escape }}">
-  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <title>{% if page.title %}{{ page.title | smartify }} | {% endif %}{{ site.title | escape }}</title>
   <link rel="preload" href="{{ '/assets/fonts/eb-garamond-roman.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>

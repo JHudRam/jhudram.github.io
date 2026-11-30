@@ -127,6 +127,8 @@ def check_essay(path, today):
             errors.append(f"{name}: front matter field '{key}' is empty")
         elif value != value.strip() or "\n" in value:
             errors.append(f"{name}: front matter field '{key}' has stray spaces or line breaks")
+        elif "<" in value or ">" in value:
+            errors.append(f"{name}: front matter field '{key}' must not contain < or >")
     if len(fields.get("title", "")) > MAX_TITLE_LENGTH:
         errors.append(f"{name}: title is longer than {MAX_TITLE_LENGTH} characters")
 
