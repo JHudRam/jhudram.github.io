@@ -195,6 +195,8 @@ Only if the owner supplies image files:
 Commit **directly to `main`** through your authorized GitHub access:
 
 - **Exactly one commit per essay**, containing the essay file plus its images, if any.
+  If your tool can only commit one file at a time, commit each image first and
+  the essay file last, each with the same `Publish:` message.
 - Commit message: `Publish: <Title>`, e.g. `Publish: The Archive and the Feed`.
 - A `Publish:` commit may only **add** new files under `_posts/` or `assets/images/`.
 
