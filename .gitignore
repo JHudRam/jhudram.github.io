@@ -1,0 +1,35 @@
+# Everything in this repository is PUBLIC. These patterns keep common
+# private or junk files from being committed by accident.
+
+# Secrets and credentials -- never commit these
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*
+
+# Private drafts and notes (keep unpublished writing here; it stays local only)
+drafts/
+private/
+*.private.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Office temp/lock files
+~$*
+
+# Logs and temporary files
+*.log
+*.tmp
