@@ -10,6 +10,7 @@ The source for a personal website where essays are published and archived.
 - Phase 2 (architecture and content management) is complete.
 - Phase 3 (visual design and reading experience) is complete.
 - Phase 4 (conversational publishing) is complete: see `PUBLISHING.md` and section 13.
+- Phase 5 (private preview and approval before publishing) is complete: see `PUBLISHING.md` section 12.
 - No essays are published yet.
 
 ---
@@ -58,6 +59,7 @@ essays move with it unchanged. Most other site generators can read this format.
 ├── .github/
 │   ├── workflows/pages.yml  Deployment: validate → build → deploy
 │   └── scripts/validate_essays.py   The essay checks (Python standard library only)
+├── _preview/                Private preview tools (pinned Jekyll, preview.py). Never published.
 ├── PUBLISHING.md            Canonical essay-publishing specification for AI agents
 ├── AGENTS.md / CLAUDE.md    Short pointers that AI tools read automatically
 ├── .gitignore               Files Git must never commit
@@ -221,9 +223,12 @@ The essay text, in Markdown.
 Updating an essay works the same way: edit the file in `_posts/` (never rename it),
 then commit with a message starting `Revise:` and push.
 
-**There's no private preview.** We chose not to install Jekyll locally, to keep
-this PC free of extra software, so publishing is the preview. Read the live page
-after each push, and fix it with another push if needed.
+**Private preview:** before anything is published, Claude builds the essay with
+the same Jekyll version GitHub Pages uses and shows you the essay page and the
+homepage. Nothing is published until you reply `DEPLOY`. The preview tools live in
+`_preview/` (never part of the website). Drafts stay in the git-ignored `drafts/`
+folder. One-time setup per computer: Ruby 3.3, then `python _preview/preview.py setup`
+(details in `PUBLISHING.md` section 12).
 
 ### Supported formatting (Markdown)
 
@@ -394,7 +399,7 @@ aren't visible in this repository.
   fallback serif and switches once the font arrives.
 - **Older browsers:** a few refinements (balanced title line breaks, hanging
   punctuation) only work in newer browsers. Older browsers simply skip them.
-- **No local preview:** publishing is the preview (see section 5).
+- **Preview needs a one-time setup per computer** (Ruby 3.3, about 1 GB). See `PUBLISHING.md` section 12.
 - **Same-day essays:** two essays with the same date are ordered by slug.
 - **Validation runs on GitHub, not before the commit.** A rejected essay is
   committed to the repository but never deployed. Fix it with a `Revise:` commit.
@@ -417,9 +422,10 @@ The connection itself lives in your Claude account, not in this repository.
 
 | Option | Status | Notes |
 |---|---|---|
-| **Claude Code in VS Code on this PC** | Works today (verified) | Uses the GitHub CLI login already on this PC. Open the project folder and paste the essay. |
-| **Claude Code on the web** (claude.ai/code) | Recommended for any computer | Install the Claude GitHub app and grant it **only** this repository. Claude Code reads `CLAUDE.md` automatically. |
-| **A Claude Project named "Essays"** (claude.ai chat) | Needs a write-capable GitHub connector | Claude's built-in GitHub integration for Projects reads files but cannot commit. Writing requires a connector with write tools, for example GitHub's official MCP server added as a custom connector. Not yet set up or verified. |
+| **Claude desktop app, Code tab ("Essays" sidebar group)** | **Recommended. Works today (verified 2026-11-30)** | Each essay is a session in this project folder. Private preview in the app's built-in browser, then publish on `DEPLOY`. Uses the GitHub CLI login on this PC. |
+| **Claude Code in VS Code on this PC** | Works | Same tools and login as the desktop app. |
+| **Claude Code on the web** (claude.ai/code) | For any computer, not yet verified | Install the Claude GitHub app and grant it **only** this repository. The cloud session installs Ruby and runs `_preview/preview.py setup`. The preview is shown as a private Claude artifact. |
+| **A Claude Project named "Essays"** (claude.ai chat) | Not recommended | It cannot run Jekyll, so it cannot show a faithful preview. Claude's built-in GitHub integration for Projects reads files but cannot commit. |
 
 Whichever option is used, grant access to **this repository only**, and keep the
 publishing instructions in the Project or session pointing to `PUBLISHING.md`.

@@ -8,7 +8,11 @@ the `main` branch in **one commit**. Everything else happens automatically:
 the essay template, the design, the homepage listing, the permanent URL, and
 deployment. You never write HTML, CSS, or homepage entries.
 
-Version 1 of this specification. If anything here conflicts with a request, stop and ask the owner.
+Version 2 of this specification. If anything here conflicts with a request, stop and ask the owner.
+
+**Two stages, always:** (1) build a **private preview** and show it to the owner
+(section 12); (2) publish **only after the owner replies `DEPLOY`**. Submitting
+an essay authorizes a preview only, never publication.
 
 ---
 
@@ -39,6 +43,8 @@ assets/images/YYYY/     ← Images used in essays (optional), by publication yea
 PUBLISHING.md           ← This specification.
 _layouts/ assets/css/ assets/fonts/ _config.yml index.html about.md 404.html
 .github/ README.md AGENTS.md CLAUDE.md   ← Site machinery. NEVER modify.
+_preview/               ← Private preview tools (section 12). NEVER modify.
+drafts/                 ← Git-ignored, local only. Drafts and previews. NEVER commit.
 ```
 
 ## 3. The essay file
@@ -192,6 +198,7 @@ Only if the owner supplies image files:
 
 ## 8. Committing
 
+Only after the owner has approved the preview by replying `DEPLOY` (section 12).
 Commit **directly to `main`** through your authorized GitHub access:
 
 - **Exactly one commit per essay**, containing the essay file plus its images, if any.
@@ -254,7 +261,7 @@ validation pass. If you can't fix it, report the errors to the owner.
 
 - Modifying, renaming or deleting anything outside `_posts/` and `assets/images/`.
   That includes templates, CSS, fonts, `_config.yml`, `index.html`, `about.md`,
-  `404.html`, `.github/`, README/PUBLISHING/AGENTS/CLAUDE files and settings.
+  `404.html`, `.github/`, `_preview/`, README/PUBLISHING/AGENTS/CLAUDE files and settings.
 - Renaming or deleting any existing essay, or changing an existing slug.
 - Changing the owner's wording, or adding any text the owner did not write.
 - Creating HTML pages, writing CSS or inline styles, or editing the homepage.
@@ -263,7 +270,70 @@ validation pass. If you can't fix it, report the errors to the owner.
   repository settings, workflows or permissions.
 - Committing drafts, notes, credentials, tokens or personal data.
 - Linking images or scripts from other websites.
-- Publishing without the owner's explicit instruction to publish.
+- Publishing without the owner's explicit instruction to publish (`DEPLOY` after a preview).
+- Pushing unpublished essays anywhere (branches, pull requests, gists, public URLs)
+  before approval. Drafts stay in the git-ignored `drafts/` folder.
+
+
+## 12. Private preview and approval (before every publish)
+
+The preview uses the site's real templates, stylesheet and fonts, built with
+the **same Jekyll version GitHub Pages uses** (pinned in `_preview/Gemfile`).
+It runs on the computer Claude is working on. Nothing is uploaded.
+`_preview/` starts with `_`, so it is never part of the website.
+
+### One-time setup on a computer
+
+- **Windows:** install Ruby 3.3 with DevKit
+  (`winget install --id RubyInstallerTeam.RubyWithDevKit.3.3 --exact --scope user`),
+  then run `python _preview/preview.py setup`.
+- **Linux / cloud session:** install Ruby 3.3 and Bundler (for example
+  `apt-get install -y ruby-full build-essential`), then run
+  `python3 _preview/preview.py setup`.
+- The repository's commit identity must be the noreply address:
+  `git config user.name JHudRam` and
+  `git config user.email 97527427+JHudRam@users.noreply.github.com`.
+
+### Stage one: preview (on every essay submission)
+
+1. `git pull`, then re-read this file. It may have changed.
+2. Prepare the essay file exactly as in sections 3–6, but save it to
+   `drafts/YYYY-MM-DD-slug.md`. `drafts/` is git-ignored and never committed.
+   Owner-supplied images go in `drafts/` too.
+3. Build: `python _preview/preview.py build drafts/<file>.md`
+   (add `--image drafts/photo.jpg=assets/images/YYYY/name.jpg` for each image).
+   This builds the current live site plus the new essay, runs the site's own
+   validator, and refuses slugs that are already used.
+4. Show the preview:
+   - **Desktop app:** run `python _preview/preview.py serve` in the background and
+     open `http://localhost:4000/essays/<slug>/` and `http://localhost:4000/` in
+     Claude's built-in browser. Check both a desktop width and a phone width (375 px).
+   - **Cloud session (no local browser):** publish `drafts/_build/site/` as a
+     **private** Claude artifact, with `essays/<slug>/index.html` as the page and
+     `assets/` alongside it. Do not share it.
+5. Tell the owner, clearly marked **NOT YET PUBLISHED**:
+   - title, date as it will display, proposed permanent URL
+   - the complete essay text as it will appear
+   - the essay-page and homepage previews
+   - any validation or formatting issues, and anything you were unsure how to convert
+6. Ask the owner to reply **`DEPLOY`** to publish. Anything else is not approval.
+   If they ask for changes, edit the draft, rebuild, and ask again.
+
+### Stage two: publish (only after `DEPLOY`)
+
+1. `python _preview/preview.py check`: confirms that the essay and its images are
+   byte-for-byte what was previewed, that the live site has not changed since,
+   and that the slug is still unused. If it fails, rebuild the preview and ask again.
+2. `python _preview/preview.py publish --approved`: switches to `main`, commits
+   exactly the previewed files as `Publish: <Title>` (section 8), and pushes.
+   **Run it once.** If the push fails, the script says so. Never commit the same
+   essay twice.
+3. `python _preview/preview.py verify`: waits for the live page, confirms the
+   homepage lists it, and compares the live essay with the approved preview.
+   Also check the workflow run (section 10).
+4. Report: the status, title, date, live URL, that the homepage was updated, and
+   that the text matches the approved preview. Never report success before
+   `verify` succeeds.
 
 ---
 

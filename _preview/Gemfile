@@ -1,0 +1,21 @@
+# Local/private preview only. NOT used by the live site.
+#
+# GitHub Pages builds the live site with its own fixed toolset (see
+# .github/workflows/pages.yml). This file pins the SAME toolset so an essay can
+# be previewed privately before it is published. Folders starting with "_" are
+# never published, so nothing here appears on the website.
+#
+# Keep the version in step with https://pages.github.com/versions.json
+# ("github-pages" key). Used by _preview/preview.py.
+
+source "https://rubygems.org"
+
+gem "github-pages", "= 232", group: :jekyll_plugins
+
+# Needed on Ruby 3+ (no longer bundled with Ruby). Not part of the site build.
+gem "webrick"
+
+# Windows only: time zone data.
+platforms :windows do
+  gem "tzinfo-data"
+end

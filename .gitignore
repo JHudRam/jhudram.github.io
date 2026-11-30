@@ -33,3 +33,6 @@ desktop.ini
 # Logs and temporary files
 *.log
 *.tmp
+
+# Python bytecode caches (from _preview/preview.py and the validator)
+__pycache__/
