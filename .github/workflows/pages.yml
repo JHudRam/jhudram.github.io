@@ -23,6 +23,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read     # look up the last successful deployment (read-only)
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -30,13 +33,21 @@ jobs:
           fetch-depth: 0        # full history, so essay commits can be checked
           persist-credentials: false
 
+      # Essay commits are checked from the last successfully deployed commit,
+      # so commits whose own runs were skipped or cancelled are still checked.
+      # A manual run (Actions tab -> Run workflow) checks essays only; the
+      # owner uses it to recover after reverting a rejected essay commit.
       - name: Validate essays
         env:
-          OLD_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
           NEW_SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
         run: |
-          if [ -n "$OLD_SHA" ]; then
-            python3 .github/scripts/validate_essays.py --commits "$OLD_SHA" "$NEW_SHA"
+          if [ "$EVENT" = "push" ]; then
+            OLD_SHA=$(gh api "repos/$REPO/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+            echo "Checking essay commits since last deployment: ${OLD_SHA:-none}"
+            python3 .github/scripts/validate_essays.py --commits "${OLD_SHA:-0}" "$NEW_SHA"
           else
             python3 .github/scripts/validate_essays.py
           fi

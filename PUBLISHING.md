@@ -230,10 +230,12 @@ live. The workflow log lists every problem.
 
 After committing:
 
-1. Check the workflow run for your commit:
+1. Check the workflow run for your **last** commit:
    `https://github.com/JHudRam/jhudram.github.io/actions`
    (API: `GET /repos/JHudRam/jhudram.github.io/actions/runs?head_sha=<commit sha>`).
    Wait until it completes. `conclusion: success` means the essay is live.
+   Runs for earlier commits may show `cancelled`. That is normal: a newer run
+   replaced them and checks their commits too.
 2. If you can fetch web pages, confirm that
    `https://jhudram.github.io/essays/<slug>/` loads and shows the title, and that
    the homepage `https://jhudram.github.io/` lists it.

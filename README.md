@@ -278,6 +278,9 @@ in the history. Run `git status` before every commit.
    version stays live. The failure shows with a red ✗ in the Actions tab, with
    the exact problems listed, and GitHub emails the account owner.
 4. **Manual re-deploy:** Actions tab → "Validate and deploy site" → **Run workflow**.
+   A manual run checks the essays but skips the essay-commit rules. If a rejected
+   `Publish:` commit ever blocks deployment, revert it (section 7), then run the
+   workflow manually.
 5. The site is served over HTTPS through GitHub's global content delivery network (CDN).
 
 No deploy keys, tokens or secrets are stored in this repository.
@@ -322,9 +325,10 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
 ## 9. Security
 
 ### Configured
-- **Least-privilege deployment:** the workflow is read-only by default. Only the
-  final deploy job gets the two permissions it needs (`pages: write`,
-  `id-token: write`), and only through GitHub's protected `github-pages` environment.
+- **Least-privilege deployment:** the workflow is read-only by default. The build
+  job can read code and earlier workflow results, nothing else. Only the final
+  deploy job gets the two permissions it needs (`pages: write`, `id-token: write`),
+  and only through GitHub's protected `github-pages` environment.
   There are no stored secrets or deploy keys.
 - **GitHub Actions locked down:** only GitHub-owned actions may run, the default
   workflow token is read-only, and workflows cannot create or approve pull requests.
