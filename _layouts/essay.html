@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title | escape }}</h1>
+  <p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+{{ content }}
+</article>
+<nav>
+  {%- if page.next %}
+  <p>Newer: <a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>
+  {%- endif %}
+  {%- if page.previous %}
+  <p>Older: <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>
+  {%- endif %}
+  <p><a href="{{ '/' | relative_url }}">All essays</a></p>
+</nav>

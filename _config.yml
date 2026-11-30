@@ -1,0 +1,34 @@
+# Site configuration. GitHub Pages reads this file and builds the site with
+# Jekyll automatically on every push to main.
+
+# Placeholder name, shown in the browser tab and page header.
+# The final name and branding will be decided in Phase 3.
+title: Essays
+
+# Permanent essay addresses: /essays/<slug>/
+# The slug comes from the essay's FILE NAME (2026-11-30-my-slug.md -> my-slug),
+# never from its title. Changing a title therefore never changes the address.
+permalink: /essays/:title/
+
+# Publish essays even if their date is "in the future" relative to GitHub's
+# servers (which run on UTC). Prevents an essay silently not appearing.
+future: true
+
+# Markdown: kramdown with GitHub-flavored syntax (headings, links, images,
+# quotations, footnotes, tables, lists, code).
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Every file in _posts/ uses the "essay" page template automatically.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: essay
+
+# Repository files that should not be published as part of the website.
+exclude:
+  - README.md

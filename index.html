@@ -1,13 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Coming soon</title>
-</head>
-<body>
-  <p>Coming soon.</p>
-</body>
-</html>
+---
+layout: default
+---
+<h1>Essays</h1>
+{%- if site.posts.size > 0 %}
+<ul>
+  {%- for post in site.posts %}
+  <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>: <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>No essays published yet.</p>
+{%- endif %}
