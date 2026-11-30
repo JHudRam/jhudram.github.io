@@ -67,6 +67,36 @@ Keep unfinished writing in a `drafts/` folder. `.gitignore` keeps that folder ou
 Small edits can also be made in the browser on github.com (open a file and click the
 pencil icon, then "Commit changes").
 
+### Previewing changes locally (before publishing)
+
+Python's built-in web server shows the site on your own computer without
+publishing anything. Run this in a terminal from the project folder:
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open http://localhost:8000 in a browser and refresh it after saving a file.
+Press `Ctrl+C` in the terminal to stop the server. `--bind 127.0.0.1` means only
+this computer can see the preview, not other devices on the network.
+
+### Working from another computer
+
+GitHub holds the master copy. Only work that has been **committed and pushed**
+is saved there. Uncommitted edits and anything in `drafts/` stay on the computer
+where they were made.
+
+- **No setup (any browser):** on github.com, open the repository and press the
+  `.` key. This opens a full editor (github.dev). Commits made there go live
+  just like a push.
+- **Full setup on a new computer:** install Git and the GitHub CLI, sign in with
+  `gh auth login`, then:
+  ```powershell
+  gh repo clone JHudRam/jhudram.github.io
+  ```
+- **Golden rule when switching computers:** run `git pull` before you start, and
+  `git push` when you finish.
+
 ## 5. Rolling back
 
 Every change is a "commit", and any commit can be undone safely:
