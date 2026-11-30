@@ -5,8 +5,11 @@ The source for a personal website where essays are published and archived.
 - **Live site:** https://jhudram.github.io/
 - **Repository:** https://github.com/JHudRam/jhudram.github.io
 
-**Status:** Phase 1 (technical foundation) is complete. The site is a placeholder page.
-Design and essay features have not been built yet.
+**Status:**
+- Phase 1 (technical foundation) is complete.
+- Phase 2 (architecture and content management) is complete. The site is a working,
+  unstyled skeleton with no essays published yet.
+- Visual design is Phase 3.
 
 ---
 
@@ -14,90 +17,159 @@ Design and essay features have not been built yet.
 
 | Concern | Choice | Why |
 |---|---|---|
-| Content format | Plain HTML files | Every browser can read them, now and decades from now. No build tools or packages to maintain. |
-| Version control | Git, hosted on GitHub | The full history of every change, and an easy way to undo changes. The repository can be copied to any other host. |
-| Hosting | GitHub Pages, deployed straight from the `main` branch | Free, HTTPS included, supports custom domains, and needs no servers or databases. |
-| Build step | None | Files are published exactly as they are. Phase 2 may add one if it's needed. |
-| Third-party dependencies | None | Nothing to update, and no outside code that could be compromised. |
+| Essays | One Markdown (`.md`) file per essay | Plain text that's readable without any software, now and decades from now. |
+| Site generator | Jekyll, run by GitHub Pages itself | Built into GitHub Pages. Nothing to install or maintain, and no build scripts. |
+| Templates | Two small HTML files in `_layouts/` | Kept separate from the writing, so the design can change without touching essays. |
+| Version control | Git, hosted on GitHub | The full history of every change and an easy way to undo changes. Portable to any host. |
+| Hosting | GitHub Pages, deployed from the `main` branch | Free, HTTPS included, supports custom domains, and needs no servers or databases. |
+| Drafts | A private OneDrive folder, outside the repository | Unpublished writing never enters the public repository. |
+| Third-party dependencies | None added | Jekyll and its Markdown converter are provided and updated by GitHub. |
 
-There's no database, backend server, login system or API. The site is just static files.
+There's no database, backend server, login system, API or JavaScript.
+
+**Why Jekyll:** it's the only site generator GitHub Pages runs natively, so publishing
+needs no build pipeline of our own. If the site ever moves elsewhere, the Markdown
+essays move with it unchanged. Most other site generators can read this format.
 
 ## 2. Repository structure
 
 ```
 .
-├── index.html       The home page (currently a placeholder)
-├── .nojekyll        Empty file. Tells GitHub Pages to publish files as-is
-│                    (it turns off GitHub's optional "Jekyll" processing).
-├── .gitignore       Files Git must never commit (secrets, drafts/, OS junk)
-├── .gitattributes   Keeps line endings consistent across operating systems
-└── README.md        This document
+├── _posts/                  THE ESSAYS. One Markdown file per published essay.
+│   └── 2027-01-15-on-memory.md   (example name: date + slug)
+├── _layouts/                Page templates (structure only, no styling yet)
+│   ├── default.html         Shared frame for every page (head, site link home)
+│   └── essay.html           Essay page: title, date, content, navigation
+├── assets/images/           Images used in essays
+├── index.html               Homepage: the automatic list of all essays
+├── _config.yml              Site settings (title, URL format, Markdown options)
+├── .gitignore               Files Git must never commit
+├── .gitattributes           Keeps line endings consistent across operating systems
+└── README.md                This document (not published on the website)
 ```
 
-## 3. How hosting and deployment work
+Folders starting with `_` are Jekyll's working folders and are never published
+directly. `.gitkeep` files are empty placeholders that keep empty folders in Git.
 
-1. The `main` branch on GitHub is the **production source of truth**. Whatever is
-   on `main` is what the public site shows.
-2. When a change reaches `main`, GitHub Pages automatically runs its built-in
-   job (`pages-build-deployment`, visible under the repository's **Actions** tab)
-   and publishes the files. This usually takes under a minute.
-3. The site is served over HTTPS through GitHub's global content delivery network (CDN).
+## 3. How the website works
 
-No workflow files, deploy keys or tokens are stored in this repository.
-GitHub handles deployment internally.
+### Homepage (`/`)
+Lists every essay in `_posts/`, newest first, as *date: title*. Each title links
+to the essay. The list is generated automatically on every publish, so it's
+never edited by hand.
 
-## 4. Updating the site
+### Essay pages (`/essays/<slug>/`)
+Each essay file automatically becomes a page showing the title, publication
+date, full content, links to the next newer and older essays, and a link back
+to the homepage. The site name at the top of every page also links home.
 
-On this computer, the project lives at `C:\Users\Jake Ramos\Projects\jhudram.github.io`.
+### Permanent addresses
+An essay's address is taken from its **file name**, not its title:
 
-```powershell
-cd "C:\Users\Jake Ramos\Projects\jhudram.github.io"
-git pull                          # get the latest version first
-# ...edit files...
-git status                        # review exactly which files changed
-git add <file names>              # stage only the files you intend to publish
-git commit -m "Describe the change"
-git push                          # publishes to the live site within ~1 minute
+```
+_posts/2027-01-15-on-memory.md   →   https://jhudram.github.io/essays/on-memory/
 ```
 
-Run `git status` before every commit. **Everything you commit is public
-forever**, even if you delete it later, because it stays in the history.
-Keep unfinished writing in a `drafts/` folder. `.gitignore` keeps that folder out of Git.
+- Editing the **title** or **content** never changes the address (title change verified in testing).
+- Changing the **date** in the file name never changes the address either.
+- **Never rename the slug part** of a published essay's file name, or delete a
+  published essay, unless you accept that existing links to it will break.
+- Each slug must be unique across the whole archive.
+- Addresses don't include the domain, so they carry over unchanged to a custom domain.
 
-Small edits can also be made in the browser on github.com (open a file and click the
-pencil icon, then "Commit changes").
+## 4. Publishing workflow
 
-### Previewing changes locally (before publishing)
+### Writing drafts (private)
+Drafts live in **`C:\Users\Jake Ramos\OneDrive\Documents\Essay Drafts`**. That folder is
+private, synced by OneDrive to your other computers, and is not part of the
+website. It contains `_TEMPLATE.md` to copy for each new essay.
 
-Python's built-in web server shows the site on your own computer without
-publishing anything. Run this in a terminal from the project folder:
+### Essay file format
+```markdown
+---
+title: "The Essay Title"
+---
 
-```powershell
-python -m http.server 8000 --bind 127.0.0.1
+The essay text, in Markdown.
 ```
 
-Then open http://localhost:8000 in a browser and refresh it after saving a file.
-Press `Ctrl+C` in the terminal to stop the server. `--bind 127.0.0.1` means only
-this computer can see the preview, not other devices on the network.
+- **File name:** `YYYY-MM-DD-slug.md`
+  - The date is the publication date shown on the site. Essays are ordered by this date.
+  - The slug is lowercase letters, numbers and hyphens, and becomes the address.
+- **`title`** (required): the displayed title. Keep the quotation marks.
+- Nothing else is needed. The page template is applied automatically.
+
+### Publishing an essay
+1. Copy the finished draft into `_posts/` and name it `YYYY-MM-DD-slug.md`.
+2. Publish it:
+   ```powershell
+   cd "C:\Users\Jake Ramos\Projects\jhudram.github.io"
+   git pull
+   git add _posts/2027-01-15-on-memory.md
+   git commit -m "Publish: On Memory"
+   git push
+   ```
+3. Within about a minute, the essay is live at its address and listed on the homepage.
+
+Updating an essay works the same way: edit the file in `_posts/`, then commit and push.
+
+**There's no private preview.** We chose not to install Jekyll locally, to keep
+this PC free of extra software, so publishing is the preview. Read the live page
+after each push, and fix it with another push if needed.
+
+### Supported formatting (Markdown)
+
+| You write | You get |
+|---|---|
+| `## Heading` / `### Subheading` | Section headings (the essay title is already the top-level heading) |
+| `*italic*`, `**bold**` | *italic*, **bold** |
+| `[text](https://example.com)` | A hyperlink |
+| `> quoted text` | A block quotation |
+| `A claim.[^1]` and later `[^1]: The note.` | A numbered footnote, collected at the end |
+| `![description](/assets/images/2027/photo.jpg)` | An image (store the file in `assets/images/`) |
+| `- item` / `1. item` | Bulleted / numbered lists |
+| `---` on its own line | A horizontal divider |
+| Straight quotes `"` and `'`, `--`, `---` inside a sentence | Curly quotes, en dash (–), em dash (—) |
+
+Tables and inline `code` are also supported.
+
+**Images must be stored in this repository** (`assets/images/`). The site's
+security policy blocks images loaded from other websites. This is deliberate,
+because it means the archive never depends on another site staying online.
+
+### Images
+Put image files in `assets/images/`, organized by year (for example
+`assets/images/2027/`). Use short, lowercase, hyphenated file names. Keep images
+reasonably small (under about 1 MB each). The whole site has a 1 GB limit.
 
 ### Working from another computer
-
-GitHub holds the master copy. Only work that has been **committed and pushed**
-is saved there. Uncommitted edits and anything in `drafts/` stay on the computer
-where they were made.
+GitHub holds the master copy of everything published. Only work that has been
+**committed and pushed** is saved there. Drafts follow you through OneDrive.
 
 - **No setup (any browser):** on github.com, open the repository and press the
   `.` key. This opens a full editor (github.dev). Commits made there go live
   just like a push.
 - **Full setup on a new computer:** install Git and the GitHub CLI, sign in with
-  `gh auth login`, then:
-  ```powershell
-  gh repo clone JHudRam/jhudram.github.io
-  ```
-- **Golden rule when switching computers:** run `git pull` before you start, and
-  `git push` when you finish.
+  `gh auth login`, then run `gh repo clone JHudRam/jhudram.github.io`.
+- **Golden rule:** run `git pull` before you start, and `git push` when you finish.
 
-## 5. Rolling back
+**Everything committed is public forever**, even if deleted later, because it stays
+in the history. Run `git status` before every commit.
+
+## 5. How hosting and deployment work
+
+1. The `main` branch on GitHub is the **production source of truth**.
+2. On every push, GitHub Pages runs its built-in job (`pages-build-deployment`,
+   visible under the repository's **Actions** tab). It builds the site with
+   Jekyll and publishes it, usually in under a minute.
+3. If a build fails (for example, broken front matter at the top of an essay), the
+   **previous version stays live**, and the failure shows with a red ✗ in the Actions tab.
+   GitHub also emails the account owner.
+4. The site is served over HTTPS through GitHub's global content delivery network (CDN).
+
+No workflow files, deploy keys or tokens are stored in this repository.
+
+## 6. Rolling back
 
 Every change is a "commit", and any commit can be undone safely:
 
@@ -110,9 +182,9 @@ git push                          # the site returns to the earlier state
 `git revert` adds a new commit instead of erasing history. That is deliberate:
 the `main` branch is protected against history rewrites (see Security).
 
-## 6. Connecting a custom domain later
+## 7. Connecting a custom domain later
 
-Nothing needs to change in the code. When a domain has been purchased:
+Nothing needs to change in the code or the essays. When a domain has been purchased:
 
 1. **Verify the domain with GitHub first** (prevents domain takeover):
    GitHub → profile picture → **Settings → Pages → Add a domain**, then add the
@@ -128,12 +200,13 @@ Nothing needs to change in the code. When a domain has been purchased:
 4. Once the certificate is issued (minutes to a day), make sure **Enforce HTTPS**
    is checked.
 
+Old `jhudram.github.io` links will then redirect automatically to the new domain.
 Check GitHub's official documentation for the current IP addresses before
 making the change: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 
 Domains typically cost about $10–$20/year. **None has been purchased.**
 
-## 7. Security
+## 8. Security
 
 ### Configured
 - **Least-privilege deployment:** GitHub's built-in Pages job does the deploying.
@@ -146,8 +219,10 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
   accidentally included passwords or API keys and blocks pushes that contain them.
 - **HTTPS enforced** on the live site.
 - **Private commit email:** commits use GitHub's `noreply` address, not a personal email.
-- **Content Security Policy** (a browser security rule set in a page tag): the page may only load
-  resources from its own site.
+- **Content Security Policy** (a browser security rule set in a page tag): every page may only load
+  resources (images, scripts, styles) from its own site. There's no JavaScript.
+- **Drafts kept out of the public repository** (stored in OneDrive). `.gitignore`
+  also blocks `drafts/` and `private/` folders as a safety net.
 - **Unused features disabled** (wiki, projects) to reduce surface area.
 
 ### Limitations of the free GitHub Pages plan
@@ -158,13 +233,15 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
   prevents the site from being embedded in other sites) can't be set that way.
 - **No server-side control:** no custom redirects, access control or rate limiting.
 - **No first-party analytics or server logs** are available to the site owner.
+- **Jekyll is restricted on GitHub Pages:** it runs a fixed Jekyll version (currently 3.x) in "safe mode",
+  so only GitHub-approved plugins are allowed. This site uses none.
 - **Usage limits:** 1 GB published site size, a soft limit of 100 GB/month bandwidth,
   and a soft limit of 10 builds/hour. That's far more than an essay site needs.
 - **GitHub controls the platform:** its terms of service apply, and the hosting
-  terms could change. Because the site is plain files in Git, moving it to another
-  host takes minutes.
+  terms could change. Because the essays are plain Markdown files in Git, moving
+  them to another host is straightforward.
 
-## 8. Accounts, access and manual settings
+## 9. Accounts, access and manual settings
 
 - **GitHub account:** `JHudRam`.
 - **Local sign-in:** The GitHub CLI (`gh`) was authorized through GitHub's official browser
@@ -184,8 +261,20 @@ aren't visible in this repository.
 - [x] **"Keep my email addresses private"** and **"Block command line pushes
       that expose my email"** turned on: GitHub → Settings → Emails.
 
-## 9. Recurring costs
+## 10. Known limitations and open items
 
-**$0.** GitHub (free plan) and GitHub Pages are free for public repositories.
-The only future cost would be an optional custom domain (about $10–$20/year), which
-won't be bought without explicit approval.
+- **Placeholder text:** the site title ("Essays") and the homepage heading are
+  placeholders until Phase 3 (design and branding).
+- **No styling:** pages are plain, unstyled HTML on purpose. Phase 3 will add the look.
+- **No local preview:** publishing is the preview (see section 4).
+- **Same-day essays:** two essays with the same date are ordered by file name.
+  To control their order, add a time to the front matter,
+  for example `date: 2027-01-15 18:00:00`.
+- **Not included (deliberately, can be added later):** RSS feed, tags, year
+  archives, an About page, a custom 404 page, search, and social-sharing previews.
+
+## 11. Recurring costs
+
+**$0.** GitHub (free plan), GitHub Pages and the OneDrive drafts folder (already
+part of your Microsoft account) cost nothing extra. The only future cost would be an
+optional custom domain (about $10–$20/year), which won't be bought without explicit approval.
