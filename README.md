@@ -7,9 +7,8 @@ The source for a personal website where essays are published and archived.
 
 **Status:**
 - Phase 1 (technical foundation) is complete.
-- Phase 2 (architecture and content management) is complete. The site is a working,
-  unstyled skeleton with no essays published yet.
-- Visual design is Phase 3.
+- Phase 2 (architecture and content management) is complete.
+- Phase 3 (visual design and reading experience) is complete. No essays are published yet.
 
 ---
 
@@ -19,7 +18,9 @@ The source for a personal website where essays are published and archived.
 |---|---|---|
 | Essays | One Markdown (`.md`) file per essay | Plain text that's readable without any software, now and decades from now. |
 | Site generator | Jekyll, run by GitHub Pages itself | Built into GitHub Pages. Nothing to install or maintain, and no build scripts. |
-| Templates | Two small HTML files in `_layouts/` | Kept separate from the writing, so the design can change without touching essays. |
+| Templates | Three small HTML files in `_layouts/` | Kept separate from the writing, so the design can change without touching essays. |
+| Styling | One plain CSS file, no frameworks | Every design setting sits at the top of the file. Nothing to compile. |
+| Typeface | EB Garamond, stored in the repository | Classic book type. Free (SIL Open Font License). No outside font service. |
 | Version control | Git, hosted on GitHub | The full history of every change and an easy way to undo changes. Portable to any host. |
 | Hosting | GitHub Pages, deployed from the `main` branch | Free, HTTPS included, supports custom domains, and needs no servers or databases. |
 | Drafts | A private OneDrive folder, outside the repository | Unpublished writing never enters the public repository. |
@@ -37,11 +38,18 @@ essays move with it unchanged. Most other site generators can read this format.
 .
 ├── _posts/                  THE ESSAYS. One Markdown file per published essay.
 │   └── 2027-01-15-on-memory.md   (example name: date + slug)
-├── _layouts/                Page templates (structure only, no styling yet)
-│   ├── default.html         Shared frame for every page (head, site link home)
-│   └── essay.html           Essay page: title, date, content, navigation
-├── assets/images/           Images used in essays
+├── _layouts/                Page templates (HTML structure)
+│   ├── default.html         Shared frame for every page (head, site name, menu)
+│   ├── essay.html           Essay page: title, date, content, newer/older links
+│   └── page.html            Simple page (About, 404): title and content
+├── assets/
+│   ├── css/main.css         THE DESIGN: all colours, type and layout
+│   ├── css/paper-grain.svg  Faint paper texture (tiny, generated, no image file)
+│   ├── fonts/               EB Garamond font files + their licence (OFL.txt)
+│   └── images/              Images used in essays
 ├── index.html               Homepage: the automatic list of all essays
+├── about.md                 The About page (edit the text here)
+├── 404.html                 "Page not found" page
 ├── _config.yml              Site settings (title, URL format, Markdown options)
 ├── .gitignore               Files Git must never commit
 ├── .gitattributes           Keeps line endings consistent across operating systems
@@ -77,7 +85,78 @@ _posts/2027-01-15-on-memory.md   →   https://jhudram.github.io/essays/on-memor
 - Each slug must be unique across the whole archive.
 - Addresses don't include the domain, so they carry over unchanged to a custom domain.
 
-## 4. Publishing workflow
+### About and 404 pages
+- `/about/` comes from `about.md`. Edit the text below the `---` lines to change it.
+- `404.html` is shown automatically for any address that doesn't exist.
+
+## 4. Design system
+
+**Concept:** the site should read like a well-made book or a preserved archive:
+warm paper, dark ink, classic book typography and generous margins. It's
+restrained, timeless and readable, not a costume of old age.
+
+All design settings are **tokens** (named values) at the top of
+`assets/css/main.css`. Change a value there and it changes everywhere.
+
+| Token | Value | Role |
+|---|---|---|
+| `--paper` | `#f2ead8` | Page background (warm aged paper) |
+| `--ink` | `#211c16` | Body text (warm near-black, contrast 14.1:1) |
+| `--ink-muted` | `#6a5c4c` | Dates, labels, section breaks (sepia, 5.4:1) |
+| `--accent` | `#6e2f1f` | Links and footnote numbers: a muted "rubric" red-brown (8.4:1) |
+| `--rule` / `--rule-strong` | `#cbbd9f` / `#a8977a` | Hairline dividers, quotation rule, link underlines |
+| `--font-text` | EB Garamond, then Garamond, Palatino, Georgia | One typeface family for everything |
+| `--text-size` | 19px on phones, rising to 22px on large screens | Body size, scales smoothly |
+| `--leading` | 1.6 | Line spacing |
+| `--measure` | 31em (about 65–70 characters per line) | Reading column width |
+
+All text colours meet the WCAG AA contrast standard, and body text meets the stricter AAA level.
+
+**Reusable patterns** (CSS class names):
+- `.caps`: letter-spaced small capitals, used for the site name, menu, dates and labels.
+- `.wrap`: the centred reading column.
+- `.entry` / `.page`: an essay / a simple page. Each has an `.entry-header` (centred title,
+  date, short rule) and a `.prose` body.
+- `.prose`: everything written in Markdown. It styles headings, quotations, lists,
+  footnotes, images, tables and code.
+- `.essay-list`: the homepage list (title left, date right; stacked on phones).
+- `.entry-nav`: newer / older / all-essays links at the end of an essay.
+
+**Typographic conventions:**
+- Essays use book-style paragraphs: new paragraphs are indented with no gap, and the
+  first paragraph after a heading or break isn't indented. About and 404 use spaced paragraphs.
+- The opening line of each essay is set in small capitals.
+- Numbers in running text use old-style figures (they sit like lower-case letters).
+  Tables use even-height, aligned figures.
+- A section break (`---` in Markdown) appears as three spaced asterisks.
+- `##` headings are upright, `###` headings italic, `####` headings small capitals.
+- Footnote numbers appear in the accent colour. Footnotes sit below a hairline in a smaller
+  size, each with a ↑ link back to the text.
+
+**Kept deliberately subtle** (to avoid gimmickry):
+- **Paper texture:** a faint, computer-generated grain at about 3% strength, barely
+  visible and never behind the text as a pattern. There are no stains, burnt edges, torn
+  paper or vignettes.
+- **Rubric colour:** the red-brown of medieval rubrication is used only for links and
+  footnote numbers, and muted so it reads as dark brown at a glance.
+- **Small capitals:** only for labels and the opening line. Never whole headings.
+- **Ornament:** none beyond short hairline rules and the three-asterisk break.
+  No fleurons, drop caps or decorative borders.
+- **Typeface:** Garamond is a 16th-century *book* face, not a "medieval" blackletter
+  or script. Historical letterforms in the font (long s, swashes, old ligatures)
+  were removed from the font files on purpose.
+
+**Fonts:** `assets/fonts/` holds EB Garamond (roman and italic, weights 400–700),
+trimmed to Latin and Latin Extended characters. The trimmed files keep small capitals,
+old-style numerals and fractions. Source: Google Fonts' official repository,
+licensed under the SIL Open Font License (see `OFL.txt`). The upright font is
+146 KB and the italic 130 KB. Browsers download them once and cache them.
+
+**Accessibility:** a "Skip to content" link appears for keyboard users, links show
+visible focus outlines, the current menu item is announced to screen readers,
+and text can be enlarged freely. There's also a simple print style.
+
+## 5. Publishing workflow
 
 ### Writing drafts (private)
 Drafts live in **`C:\Users\Jake Ramos\OneDrive\Documents\Essay Drafts`**. That folder is
@@ -156,7 +235,7 @@ GitHub holds the master copy of everything published. Only work that has been
 **Everything committed is public forever**, even if deleted later, because it stays
 in the history. Run `git status` before every commit.
 
-## 5. How hosting and deployment work
+## 6. How hosting and deployment work
 
 1. The `main` branch on GitHub is the **production source of truth**.
 2. On every push, GitHub Pages runs its built-in job (`pages-build-deployment`,
@@ -169,7 +248,7 @@ in the history. Run `git status` before every commit.
 
 No workflow files, deploy keys or tokens are stored in this repository.
 
-## 6. Rolling back
+## 7. Rolling back
 
 Every change is a "commit", and any commit can be undone safely:
 
@@ -182,7 +261,7 @@ git push                          # the site returns to the earlier state
 `git revert` adds a new commit instead of erasing history. That is deliberate:
 the `main` branch is protected against history rewrites (see Security).
 
-## 7. Connecting a custom domain later
+## 8. Connecting a custom domain later
 
 Nothing needs to change in the code or the essays. When a domain has been purchased:
 
@@ -206,7 +285,7 @@ making the change: https://docs.github.com/pages/configuring-a-custom-domain-for
 
 Domains typically cost about $10–$20/year. **None has been purchased.**
 
-## 8. Security
+## 9. Security
 
 ### Configured
 - **Least-privilege deployment:** GitHub's built-in Pages job does the deploying.
@@ -241,7 +320,7 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
   terms could change. Because the essays are plain Markdown files in Git, moving
   them to another host is straightforward.
 
-## 9. Accounts, access and manual settings
+## 10. Accounts, access and manual settings
 
 - **GitHub account:** `JHudRam`.
 - **Local sign-in:** The GitHub CLI (`gh`) was authorized through GitHub's official browser
@@ -261,19 +340,24 @@ aren't visible in this repository.
 - [x] **"Keep my email addresses private"** and **"Block command line pushes
       that expose my email"** turned on: GitHub → Settings → Emails.
 
-## 10. Known limitations and open items
+## 11. Known limitations and open items
 
-- **Placeholder text:** the site title ("Essays") and the homepage heading are
-  placeholders until Phase 3 (design and branding).
-- **No styling:** pages are plain, unstyled HTML on purpose. Phase 3 will add the look.
-- **No local preview:** publishing is the preview (see section 4).
+- **About page is a placeholder:** replace its one sentence in `about.md`.
+- **Light theme only:** there's no dark mode, because the design is built around paper.
+  Readers can still use their browser's or device's reader mode.
+- **Font download on first visit:** the fonts (about 146 KB, plus 130 KB if the page uses
+  italics) download on a reader's first visit. Text appears immediately in a
+  fallback serif and switches once the font arrives.
+- **Older browsers:** a few refinements (balanced title line breaks, hanging
+  punctuation) only work in newer browsers. Older browsers simply skip them.
+- **No local preview:** publishing is the preview (see section 5).
 - **Same-day essays:** two essays with the same date are ordered by file name.
   To control their order, add a time to the front matter,
   for example `date: 2027-01-15 18:00:00`.
 - **Not included (deliberately, can be added later):** RSS feed, tags, year
-  archives, an About page, a custom 404 page, search, and social-sharing previews.
+  archives, search, a site icon (favicon), and social-sharing previews.
 
-## 11. Recurring costs
+## 12. Recurring costs
 
 **$0.** GitHub (free plan), GitHub Pages and the OneDrive drafts folder (already
 part of your Microsoft account) cost nothing extra. The only future cost would be an

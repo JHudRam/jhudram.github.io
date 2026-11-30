@@ -257,11 +257,13 @@ main {
   overflow-wrap: break-word;
 }
 
-/* Book-style paragraphs: no gap between paragraphs; each new paragraph
-   is indented instead. The first paragraph after a heading, quotation
-   or break is not indented, as in traditional typesetting. */
+/* Essays use book-style paragraphs: no gap between paragraphs; each new
+   paragraph is indented instead. The first paragraph after a heading,
+   quotation or break is not indented, as in traditional typesetting.
+   Other pages (About, 404) use ordinary spaced paragraphs. */
 .prose p { margin: 0; }
-.prose p + p { text-indent: 1.4em; }
+.entry .prose p + p { text-indent: 1.4em; }
+.page .prose p + p { margin-top: 1em; }
 
 /* The opening line of an essay is set in small capitals. */
 .entry .prose > p:first-child::first-line {
@@ -299,7 +301,8 @@ main {
 .prose ul,
 .prose ol { padding-left: 1.4em; }
 .prose li + li { margin-top: 0.3em; }
-.prose li p + p { text-indent: 0; margin-top: 0.6em; }
+.entry .prose li p + p,
+.page .prose li p + p { text-indent: 0; margin-top: 0.6em; }
 
 .prose blockquote {
   margin-inline: 0;
@@ -308,7 +311,8 @@ main {
   font-size: 0.95em;
 }
 
-.prose blockquote p + p { text-indent: 0; margin-top: 0.8em; }
+.entry .prose blockquote p + p,
+.page .prose blockquote p + p { text-indent: 0; margin-top: 0.8em; }
 
 /* Section break (a line of three dashes in Markdown): three spaced
    asterisks, the traditional book "dinkus". */
