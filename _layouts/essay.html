@@ -1,17 +1,21 @@
 ---
 layout: default
 ---
-<article>
-  <h1>{{ page.title | escape }}</h1>
-  <p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+<article class="entry">
+  <header class="entry-header">
+    <h1 class="entry-title">{{ page.title | escape }}</h1>
+    <p class="entry-date caps"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+  </header>
+  <div class="prose">
 {{ content }}
+  </div>
 </article>
-<nav>
+<nav class="entry-nav" aria-label="More essays">
   {%- if page.next %}
-  <p>Newer: <a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>
+  <p><span class="label caps">Newer</span> <a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a></p>
   {%- endif %}
   {%- if page.previous %}
-  <p>Older: <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>
+  <p><span class="label caps">Older</span> <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a></p>
   {%- endif %}
-  <p><a href="{{ '/' | relative_url }}">All essays</a></p>
+  <p class="home caps"><a href="{{ '/' | relative_url }}">All essays</a></p>
 </nav>

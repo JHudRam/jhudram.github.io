@@ -1,9 +1,8 @@
 # Site configuration. GitHub Pages reads this file and builds the site with
 # Jekyll automatically on every push to main.
 
-# Placeholder name, shown in the browser tab and page header.
-# The final name and branding will be decided in Phase 3.
-title: Essays
+# Site name, shown at the top of every page and in browser tabs.
+title: Jake Ramos
 
 # Permanent essay addresses: /essays/<slug>/
 # The slug comes from the essay's FILE NAME (2026-11-30-my-slug.md -> my-slug),
@@ -20,6 +19,9 @@ markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
+  # Footnote "return to text" link: a plain up-arrow (↑). The default (↩)
+  # is missing from the site font and turns into an emoji on iPhones.
+  footnote_backlink: "&#8593;"
 
 # Every file in _posts/ uses the "essay" page template automatically.
 defaults:

@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-<h1>Essays</h1>
+<h1 class="visually-hidden">Essays</h1>
 {%- if site.posts.size > 0 %}
-<ul>
+<ul class="essay-list">
   {%- for post in site.posts %}
-  <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time>: <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <time class="caps" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></li>
   {%- endfor %}
 </ul>
 {%- else %}
-<p>No essays published yet.</p>
+<p class="empty-note">No essays published yet.</p>
 {%- endif %}
