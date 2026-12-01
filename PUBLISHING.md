@@ -1,7 +1,7 @@
 # Essay Publishing Specification
 
 **Canonical instructions for any AI agent (or person) publishing an essay to
-https://jhudram.github.io/ from the repository `JHudRam/jhudram.github.io`.**
+https://jakehramos.github.io/ from the repository `jakehramos/jakehramos.github.io`.**
 
 Publishing an essay means **adding exactly one Markdown file** to `_posts/` on
 the `main` branch in **one commit**. Everything else happens automatically:
@@ -108,7 +108,7 @@ only from the file name, and the template and URL are applied automatically.
 Every essay is published at:
 
 ```
-https://jhudram.github.io/essays/<slug>/
+https://jakehramos.github.io/essays/<slug>/
 ```
 
 Derive the slug from the title:
@@ -238,14 +238,14 @@ live. The workflow log lists every problem.
 After committing:
 
 1. Check the workflow run for your **last** commit:
-   `https://github.com/JHudRam/jhudram.github.io/actions`
-   (API: `GET /repos/JHudRam/jhudram.github.io/actions/runs?head_sha=<commit sha>`).
+   `https://github.com/jakehramos/jakehramos.github.io/actions`
+   (API: `GET /repos/jakehramos/jakehramos.github.io/actions/runs?head_sha=<commit sha>`).
    Wait until it completes. `conclusion: success` means the essay is live.
    Runs for earlier commits may show `cancelled`. That is normal: a newer run
    replaced them and checks their commits too.
 2. If you can fetch web pages, confirm that
-   `https://jhudram.github.io/essays/<slug>/` loads and shows the title, and that
-   the homepage `https://jhudram.github.io/` lists it.
+   `https://jakehramos.github.io/essays/<slug>/` loads and shows the title, and that
+   the homepage `https://jakehramos.github.io/` lists it.
 3. Report to the owner:
    - the essay URL
    - the file path
@@ -291,8 +291,8 @@ It runs on the computer Claude is working on. Nothing is uploaded.
   `apt-get install -y ruby-full build-essential`), then run
   `python3 _preview/preview.py setup`.
 - The repository's commit identity must be the noreply address:
-  `git config user.name JHudRam` and
-  `git config user.email 97527427+JHudRam@users.noreply.github.com`.
+  `git config user.name jakehramos` and
+  `git config user.email 97527427+jakehramos@users.noreply.github.com`.
 
 ### Stage one: preview (on every essay submission)
 
@@ -382,5 +382,5 @@ What would it mean to write for the archive instead?
 
 **Commit message:** `Publish: The Archive and the Feed`
 
-**Result:** live at `https://jhudram.github.io/essays/the-archive-and-the-feed/`,
+**Result:** live at `https://jakehramos.github.io/essays/the-archive-and-the-feed/`,
 listed first on the homepage, dated "January 15, 2027".

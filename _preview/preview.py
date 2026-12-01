@@ -56,9 +56,9 @@ BUILD = DRAFTS / "_build"
 SRC = BUILD / "src"
 SITE = BUILD / "site"
 MANIFEST = BUILD / "manifest.json"
-REPO = "JHudRam/jhudram.github.io"
+REPO = "jakehramos/jakehramos.github.io"
 # Override only when testing this script against a local copy of the site.
-LIVE = os.environ.get("PREVIEW_LIVE_URL", "https://jhudram.github.io")
+LIVE = os.environ.get("PREVIEW_LIVE_URL", "https://jakehramos.github.io")
 FILENAME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
 
 
@@ -285,8 +285,8 @@ def cmd_publish(args):
         email = ""
     if not email.endswith("@users.noreply.github.com"):
         fail("commit identity must be the owner's GitHub noreply address (README section 9). "
-             "Set it in this repository: git config user.name JHudRam && "
-             "git config user.email 97527427+JHudRam@users.noreply.github.com")
+             "Set it in this repository: git config user.name jakehramos && "
+             "git config user.email 97527427+jakehramos@users.noreply.github.com")
     git("switch", "--quiet", "main", capture=False)
     git("merge", "--quiet", "--ff-only", "origin/main", capture=False)
     if git("rev-parse", "HEAD") != m["base_sha"]:

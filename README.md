@@ -1,9 +1,9 @@
-# jhudram.github.io
+# jakehramos.github.io
 
 The source for a personal website where essays are published and archived.
 
-- **Live site:** https://jhudram.github.io/
-- **Repository:** https://github.com/JHudRam/jhudram.github.io
+- **Live site:** https://jakehramos.github.io/
+- **Repository:** https://github.com/jakehramos/jakehramos.github.io
 
 **Status:**
 - Phase 1 (technical foundation) is complete.
@@ -88,7 +88,7 @@ to the homepage. The site name at the top of every page also links home.
 An essay's address is taken from its **file name**, not its title:
 
 ```
-_posts/2027-01-15-on-memory.md   →   https://jhudram.github.io/essays/on-memory/
+_posts/2027-01-15-on-memory.md   →   https://jakehramos.github.io/essays/on-memory/
 ```
 
 - Editing the **title** or **content** never changes the address (title change verified in testing).
@@ -180,7 +180,7 @@ website. It contains `_TEMPLATE.md` to copy for each new essay.
 Give Claude, with GitHub access to this repository, a message like this:
 
 ```
-Publish this essay to my website, following PUBLISHING.md in JHudRam/jhudram.github.io.
+Publish this essay to my website, following PUBLISHING.md in jakehramos/jakehramos.github.io.
 
 Title: The Archive and the Feed
 Date: January 15, 2027
@@ -264,7 +264,7 @@ GitHub holds the master copy of everything published. Only work that has been
   `.` key. This opens a full editor (github.dev). Commits made there go live
   just like a push.
 - **Full setup on a new computer:** install Git and the GitHub CLI, sign in with
-  `gh auth login`, then run `gh repo clone JHudRam/jhudram.github.io`.
+  `gh auth login`, then run `gh repo clone jakehramos/jakehramos.github.io`.
 - **Golden rule:** run `git pull` before you start, and `git push` when you finish.
 
 **Everything committed is public forever**, even if deleted later, because it stays
@@ -315,13 +315,13 @@ Nothing needs to change in the code or the essays. When a domain has been purcha
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
      (and optionally `AAAA` records `2606:50c0:8000::153`, `2606:50c0:8001::153`,
      `2606:50c0:8002::153`, `2606:50c0:8003::153`).
-   - `www` subdomain: a `CNAME` record pointing to `jhudram.github.io`.
+   - `www` subdomain: a `CNAME` record pointing to `jakehramos.github.io`.
 3. In this repository: **Settings → Pages → Custom domain**, enter the domain, save.
    GitHub will add a `CNAME` file to the repository automatically.
 4. Once the certificate is issued (minutes to a day), make sure **Enforce HTTPS**
    is checked.
 
-Old `jhudram.github.io` links will then redirect automatically to the new domain.
+Old `jakehramos.github.io` links will then redirect automatically to the new domain.
 Check GitHub's official documentation for the current IP addresses before
 making the change: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 
@@ -370,7 +370,7 @@ Domains typically cost about $10–$20/year. **None has been purchased.**
 
 ## 10. Accounts, access and manual settings
 
-- **GitHub account:** `JHudRam`.
+- **GitHub account:** `jakehramos`.
 - **Local sign-in:** The GitHub CLI (`gh`) was authorized through GitHub's official browser
   login. The token is stored in Windows Credential Manager, never in this repository.
   It has the CLI's default scopes (`repo`, `workflow`, `read:org`, `gist`).
