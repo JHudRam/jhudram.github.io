@@ -124,37 +124,57 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 }
 
 
-/* 4. Site header and navigation -------------------------------------- */
+/* 4. Site header and navigation --------------------------------------
+   One line: name and subtitle on the left, menu on the right, over a
+   hairline. On narrow screens the menu drops to a second line. */
 
 .site-header {
-  padding-block: 3.5rem 0;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4em 1.75em;
+  padding-top: 2.5rem;
+}
+
+/* The hairline spans the text column, under the whole header. */
+.site-header::after {
+  content: "";
+  flex-basis: 100%;
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.site-id {
+  margin: 0;
 }
 
 .site-name {
-  display: inline-block;
   color: var(--ink);
-  font-size: 1.35em;
+  font-size: 1em;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-name:hover { color: var(--ink); }
 
-/* Subtitle under the site name: quiet italic, like a book's half-title. */
+/* Subtitle beside the name: quiet italic. */
 .site-tagline {
-  margin: 0.1em 0 0;
+  margin-left: 0.5em;
   color: var(--ink-muted);
-  font-size: 0.95em;
+  font-size: 0.85em;
   font-style: italic;
+  white-space: nowrap;
 }
 
-.site-tagline + .site-nav ul { margin-top: 0.9em; }
+.site-nav {
+  font-size: 0.9em;
+}
 
 .site-nav ul {
   display: flex;
-  justify-content: center;
-  gap: 1.75em;
-  margin: 0.35em 0 0;
+  gap: 1.1em;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -172,15 +192,6 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 .site-nav a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-color: var(--rule-strong);
-}
-
-/* A single hairline closes the header, like the ruled head of a page. */
-.site-header::after {
-  content: "";
-  display: block;
-  width: 4.5em;
-  margin: 2.25rem auto 0;
-  border-top: 1px solid var(--rule);
 }
 
 main {
@@ -496,7 +507,7 @@ main {
 }
 
 @media (max-width: 34rem) {
-  .site-header { padding-top: 2.5rem; }
+  .site-header { padding-top: 1.75rem; }
   main { padding-top: 2.25rem; }
   .entry-title { font-size: 1.75em; }
 

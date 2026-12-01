@@ -15,8 +15,7 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header wrap">
-    <a class="site-name caps" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <p class="site-tagline">{{ site.description | escape }}</p>
+    <p class="site-id"><a class="site-name caps" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a> <span class="site-tagline">{{ site.description | escape }}</span></p>
     <nav class="site-nav caps" aria-label="Site">
       <ul>
         <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Essays</a></li>
