@@ -100,7 +100,8 @@ only from the file name, and the template and URL are applied automatically.
 - `Date: today` means today's date **in the owner's local time zone**. If you
   don't know it, ask.
 - The date must be a real calendar date, from 1900 up to today. Future dates are rejected.
-- The site displays the date as "March 4, 2027". Essays are listed newest first.
+- The site shows the date as "2027.03.04" (year.month.day), on the homepage
+  list and on the essay page. Essays are listed newest first.
   Two essays with the same date are ordered by slug.
 
 ## 5. Permanent URLs (slugs)
@@ -383,4 +384,4 @@ What would it mean to write for the archive instead?
 **Commit message:** `Publish: The Archive and the Feed`
 
 **Result:** live at `https://jakehramos.github.io/essays/the-archive-and-the-feed/`,
-listed first on the homepage, dated "January 15, 2027".
+listed first on the homepage, dated "2027.01.15".

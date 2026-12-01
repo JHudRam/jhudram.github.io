@@ -45,7 +45,7 @@ essays move with it unchanged. Most other site generators can read this format.
 │   └── 2027-01-15-on-memory.md   (example name: date + slug)
 ├── _layouts/                Page templates (HTML structure)
 │   ├── default.html         Shared frame for every page (head, site name, menu)
-│   ├── essay.html           Essay page: title, date, content, newer/older links
+│   ├── essay.html           Essay page: title, date, content, link back home
 │   └── page.html            Simple page (About, 404): title and content
 ├── assets/
 │   ├── css/main.css         THE DESIGN: all colours, type and layout
@@ -75,14 +75,13 @@ directly. `.gitkeep` files are empty placeholders that keep empty folders in Git
 ## 3. How the website works
 
 ### Homepage (`/`)
-Lists every essay in `_posts/`, newest first, as title and date. Each title links
+Lists every essay in `_posts/`, newest first, as title and date (YYYY.MM.DD). Each title links
 to the essay. The list is generated automatically on every publish, so it's
 never edited by hand.
 
 ### Essay pages (`/essays/<slug>/`)
 Each essay file automatically becomes a page showing the title, publication
-date, full content, links to the next newer and older essays, and a link back
-to the homepage. The site name at the top of every page also links home.
+date, full content, and an "All essays" link back to the homepage. The site name at the top of every page also links home.
 
 ### Permanent addresses
 An essay's address is taken from its **file name**, not its title:
@@ -126,19 +125,18 @@ All design settings are **tokens** (named values) at the top of
 All text colours meet the WCAG AA contrast standard, and body text meets the stricter AAA level.
 
 **Reusable patterns** (CSS class names):
-- `.caps`: letter-spaced small capitals, used for the site name, menu, dates and labels.
+- `.caps`: letter-spaced small capitals, used for the site name, menu and labels.
 - `.wrap`: the centred reading column.
 - `.entry` / `.page`: an essay / a simple page. Each has an `.entry-header` (centred title,
   date, short rule) and a `.prose` body.
 - `.prose`: everything written in Markdown. It styles headings, quotations, lists,
   footnotes, images, tables and code.
-- `.essay-list`: the homepage list (title left, date right; stacked on phones).
-- `.entry-nav`: newer / older / all-essays links at the end of an essay.
+- `.essay-list`: the homepage list (title left, date right as YYYY.MM.DD, ruled rows).
+- `.entry-nav`: the "All essays" link at the end of an essay.
 
 **Typographic conventions:**
-- Essays use book-style paragraphs: new paragraphs are indented with no gap, and the
-  first paragraph after a heading or break isn't indented. About and 404 use spaced paragraphs.
-- The opening line of each essay is set in small capitals.
+- Every page, essays included, uses spaced paragraphs: a blank line between
+  paragraphs and no first-line indent.
 - Numbers in running text use old-style figures (they sit like lower-case letters).
   Tables use even-height, aligned figures.
 - A section break (`---` in Markdown) appears as three spaced asterisks.
@@ -152,7 +150,7 @@ All text colours meet the WCAG AA contrast standard, and body text meets the str
   paper or vignettes.
 - **Rubric colour:** the red-brown of medieval rubrication is used only for links and
   footnote numbers, and muted so it reads as dark brown at a glance.
-- **Small capitals:** only for labels and the opening line. Never whole headings.
+- **Small capitals:** only for the site name, menu and labels. Never whole headings.
 - **Ornament:** none beyond short hairline rules and the three-asterisk break.
   No fleurons, drop caps or decorative borders.
 - **Typeface:** Garamond is a 16th-century *book* face, not a "medieval" blackletter

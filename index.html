@@ -5,7 +5,7 @@ layout: default
 {%- if site.posts.size > 0 %}
 <ul class="essay-list">
   {%- for post in site.posts %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title | smartify }}</a> <time class="caps" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></li>
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | smartify }}</a> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time></li>
   {%- endfor %}
 </ul>
 {%- else %}

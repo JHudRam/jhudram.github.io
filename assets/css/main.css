@@ -227,10 +227,13 @@ main {
   text-decoration-color: var(--rule-strong);
 }
 
+/* Dates as YYYY.MM.DD in even-width figures, so they line up. */
 .essay-list time {
   flex-shrink: 0;
   color: var(--ink-muted);
-  font-size: 0.9em;
+  font-size: 0.8em;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
@@ -270,9 +273,13 @@ main {
   font-style: italic;
 }
 
+/* Date as YYYY.MM.DD, matching the homepage list. */
 .entry-date {
   margin: 0.75em 0 0;
   color: var(--ink-muted);
+  font-size: 0.8em;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 .entry-author + .entry-date { margin-top: 0.2em; }
@@ -293,19 +300,11 @@ main {
   overflow-wrap: break-word;
 }
 
-/* Essays use book-style paragraphs: no gap between paragraphs; each new
-   paragraph is indented instead. The first paragraph after a heading,
-   quotation or break is not indented, as in traditional typesetting.
-   Other pages (About, 404) use ordinary spaced paragraphs. */
+/* All pages, essays included, use spaced paragraphs: a blank line between
+   paragraphs and no first-line indent (the owner's choice). */
 .prose p { margin: 0; }
-.entry .prose p + p { text-indent: 1.4em; }
+.entry .prose p + p,
 .page .prose p + p { margin-top: 1em; }
-
-/* The opening line of an essay is set in small capitals. */
-.entry .prose > p:first-child::first-line {
-  font-variant-caps: small-caps;
-  letter-spacing: 0.03em;
-}
 
 .prose h2,
 .prose h3,
@@ -477,7 +476,7 @@ main {
 }
 
 .entry-nav .home {
-  margin-top: 1.75em;
+  margin-top: 0;
   text-align: center;
 }
 
@@ -511,11 +510,7 @@ main {
   main { padding-top: 2.25rem; }
   .entry-title { font-size: 1.75em; }
 
-  /* On narrow screens, dates sit beneath titles instead of beside them. */
-  .essay-list li {
-    flex-direction: column;
-    gap: 0.1em;
-  }
+  .essay-list li { gap: 1em; }
 }
 
 @media print {
