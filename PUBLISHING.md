@@ -1,7 +1,7 @@
 # Essay Publishing Specification
 
 **Canonical instructions for any AI agent (or person) publishing an essay to
-https://jakehramos.github.io/ from the repository `jakehramos/jakehramos.github.io`.**
+https://jakehramos.com/ from the repository `jakehramos/jakehramos.github.io`.**
 
 Publishing an essay means **adding exactly one Markdown file** to `_posts/` on
 the `main` branch in **one commit**. Everything else happens automatically:
@@ -109,7 +109,7 @@ only from the file name, and the template and URL are applied automatically.
 Every essay is published at:
 
 ```
-https://jakehramos.github.io/essays/<slug>/
+https://jakehramos.com/essays/<slug>/
 ```
 
 Derive the slug from the title:
@@ -245,8 +245,8 @@ After committing:
    Runs for earlier commits may show `cancelled`. That is normal: a newer run
    replaced them and checks their commits too.
 2. If you can fetch web pages, confirm that
-   `https://jakehramos.github.io/essays/<slug>/` loads and shows the title, and that
-   the homepage `https://jakehramos.github.io/` lists it.
+   `https://jakehramos.com/essays/<slug>/` loads and shows the title, and that
+   the homepage `https://jakehramos.com/` lists it.
 3. Report to the owner:
    - the essay URL
    - the file path
@@ -383,5 +383,5 @@ What would it mean to write for the archive instead?
 
 **Commit message:** `Publish: The Archive and the Feed`
 
-**Result:** live at `https://jakehramos.github.io/essays/the-archive-and-the-feed/`,
+**Result:** live at `https://jakehramos.com/essays/the-archive-and-the-feed/`,
 listed first on the homepage, dated "2027.01.15".

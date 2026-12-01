@@ -58,7 +58,7 @@ SITE = BUILD / "site"
 MANIFEST = BUILD / "manifest.json"
 REPO = "jakehramos/jakehramos.github.io"
 # Override only when testing this script against a local copy of the site.
-LIVE = os.environ.get("PREVIEW_LIVE_URL", "https://jakehramos.github.io")
+LIVE = os.environ.get("PREVIEW_LIVE_URL", "https://jakehramos.com")
 FILENAME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
 
 

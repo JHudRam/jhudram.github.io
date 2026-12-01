@@ -2,7 +2,7 @@
 
 The source for a personal website where essays are published and archived.
 
-- **Live site:** https://jakehramos.github.io/
+- **Live site:** https://jakehramos.com/
 - **Repository:** https://github.com/jakehramos/jakehramos.github.io
 
 **Status:**
@@ -87,7 +87,7 @@ date, full content, and an "All essays" link back to the homepage. The site name
 An essay's address is taken from its **file name**, not its title:
 
 ```
-_posts/2027-01-15-on-memory.md   →   https://jakehramos.github.io/essays/on-memory/
+_posts/2027-01-15-on-memory.md   →   https://jakehramos.com/essays/on-memory/
 ```
 
 - Editing the **title** or **content** never changes the address (title change verified in testing).
@@ -301,29 +301,33 @@ git push                          # the site returns to the earlier state
 `git revert` adds a new commit instead of erasing history. That is deliberate:
 the `main` branch is protected against history rewrites (see Security).
 
-## 8. Connecting a custom domain later
+## 8. Custom domain: jakehramos.com
 
-Nothing needs to change in the code or the essays. When a domain has been purchased:
+The site is served at **https://jakehramos.com/** (set up 2026-12-01). Old
+`jakehramos.github.io` links redirect to it automatically. Nothing in the code or
+the essays depends on the domain: all links inside the site are relative.
 
-1. **Verify the domain with GitHub first** (prevents domain takeover):
-   GitHub → profile picture → **Settings → Pages → Add a domain**, then add the
-   TXT record it shows at your domain registrar.
-2. At the registrar, add DNS records:
-   - Apex domain (`example.com`): four `A` records pointing to
-     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-     (and optionally `AAAA` records `2606:50c0:8000::153`, `2606:50c0:8001::153`,
-     `2606:50c0:8002::153`, `2606:50c0:8003::153`).
-   - `www` subdomain: a `CNAME` record pointing to `jakehramos.github.io`.
-3. In this repository: **Settings → Pages → Custom domain**, enter the domain, save.
-   GitHub will add a `CNAME` file to the repository automatically.
-4. Once the certificate is issued (minutes to a day), make sure **Enforce HTTPS**
-   is checked.
+| Where | Setting |
+|---|---|
+| Registrar | Porkbun (owner's account). DNS is hosted by Porkbun. |
+| GitHub account → Settings → Pages → Verified domains | `jakehramos.com` **verified** (prevents anyone else attaching it to their own GitHub Pages site). Keep the TXT record below in place. |
+| Repository → Settings → Pages | Custom domain `jakehramos.com`, **Enforce HTTPS** on. With the Actions-based deployment no `CNAME` file is needed in the repository. |
 
-Old `jakehramos.github.io` links will then redirect automatically to the new domain.
-Check GitHub's official documentation for the current IP addresses before
-making the change: https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
+DNS records at Porkbun:
 
-Domains typically cost about $10–$20/year. **None has been purchased.**
+| Type | Host | Value | Purpose |
+|---|---|---|---|
+| `ALIAS` | `jakehramos.com` | `jakehramos.github.io` | The website (Porkbun answers with GitHub's four IPv4 and four IPv6 addresses) |
+| `CNAME` | `www` | `jakehramos.github.io` | `www.jakehramos.com` redirects to `jakehramos.com` |
+| `TXT` | `_github-pages-challenge-jakehramos` | (verification code) | GitHub domain verification. Do not delete. |
+| `MX`, `TXT` (SPF) | `jakehramos.com` | Porkbun defaults | Porkbun email forwarding, unrelated to the website |
+
+There is deliberately **no wildcard (`*`) record**: GitHub advises against them
+because unused subdomains could be claimed by someone else's Pages site.
+
+**Renewal:** the domain must be renewed yearly at Porkbun (keep auto-renew on).
+If it ever lapsed, the site would still be reachable at `jakehramos.github.io`
+after removing the custom domain in the repository's Pages settings.
 
 ## 9. Security
 
@@ -406,11 +410,10 @@ aren't visible in this repository.
 
 ## 12. Recurring costs
 
-**$0.** GitHub (free plan), GitHub Pages, GitHub Actions (free for public
+**$0 beyond the domain.** GitHub (free plan), GitHub Pages, GitHub Actions (free for public
 repositories) and the OneDrive drafts folder (already part of your Microsoft
 account) cost nothing extra. Publishing through Claude uses your existing Claude
-subscription. The only future cost would be an optional custom domain (about
-$10–$20/year), which won't be bought without explicit approval.
+subscription. The only recurring cost is the domain `jakehramos.com`, renewed yearly at Porkbun.
 
 ## 13. Publishing integration (connecting Claude to GitHub)
 

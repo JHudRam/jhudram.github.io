@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-This repository is the source of a personal essay website, https://jakehramos.github.io/,
+This repository is the source of a personal essay website, https://jakehramos.com/,
 built with Jekyll and deployed by GitHub Pages.
 
 ## Publishing or revising an essay
