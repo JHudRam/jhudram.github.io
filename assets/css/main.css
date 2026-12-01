@@ -151,7 +151,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 
 .site-name {
   color: var(--ink);
-  font-size: 1em;
+  font-size: 1.15em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -162,7 +162,7 @@ a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 .site-tagline {
   margin-left: 0.5em;
   color: var(--ink-muted);
-  font-size: 0.85em;
+  font-size: 0.9em;
   font-style: italic;
   white-space: nowrap;
 }
